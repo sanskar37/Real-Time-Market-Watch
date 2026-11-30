@@ -5,6 +5,11 @@ A live stock price table. A NestJS server makes up the prices and sends them to 
 
 ![Market Watch on a desktop screen](docs/screenshots/01-desktop-live.png)
 
+## Live Demo
+
+- **Frontend Dashboard:** [Open Market Watch](https://real-time-market-watch-frontend.onrender.com/)
+- **Health Check:** [API Health Status](https://real-time-market-watch.onrender.com/api/health)
+
 ## Requirements
 
 - Node.js 22.18 or newer
