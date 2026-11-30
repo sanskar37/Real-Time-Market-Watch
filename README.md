@@ -10,6 +10,61 @@ A live stock price table. A NestJS server makes up the prices and sends them to 
 - Node.js 22.18 or newer
 - npm (comes with Node.js)
 
+## Run with Docker
+
+### Requirements
+
+- Docker Desktop installed and running
+- WSL 2 enabled (Windows users)
+
+### Start the application
+
+Run this command from the project root directory:
+
+```bash
+docker compose up --build
+```
+
+This builds the backend and frontend Docker images and starts both services.
+
+### Access the application
+
+Once both containers are running:
+
+- **Frontend:** http://localhost:8080
+- **Backend API:** http://localhost:3000
+- **Backend health:** http://localhost:3000/api/health
+
+### Run in the background
+
+To start the containers in detached mode:
+
+```bash
+docker compose up --build -d
+```
+
+To check the status of the containers:
+
+```bash
+docker compose ps
+```
+
+To view application logs:
+
+```bash
+docker compose logs -f
+```
+
+### Stop the application
+
+To stop and remove the containers:
+
+```bash
+docker compose down
+```
+
+Docker Compose manages the frontend and backend services together. The frontend uses Nginx to serve the production build and proxy API and WebSocket requests to the backend.
+
 ## Setup
 
 Run this once in the project folder:
