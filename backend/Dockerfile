@@ -1,4 +1,4 @@
-
+# Build stage
 FROM node:22-alpine AS build
 
 WORKDIR /app
@@ -13,18 +13,23 @@ COPY . .
 
 RUN npm run build -w backend
 
-FROM node:22-alpine
+# Production stage
+FROM node:22-alpine AS production
 
 WORKDIR /app
 
 ENV NODE_ENV=production
 
-COPY --from=build /app/package.json ./package.json
-COPY --from=build /app/package-lock.json ./package-lock.json
-COPY --from=build /app/backend/package.json ./backend/package.json
-COPY --from=build /app/frontend/package.json ./frontend/package.json
+# Copy workspace manifests and lockfile
+COPY package.json package-lock.json ./
+COPY backend/package.json ./backend/package.json
+COPY frontend/package.json ./frontend/package.json
+
+# Install only backend production dependencies
+RUN npm ci --omit=dev --workspace=@market-watch/backend
+
+# Copy compiled backend
 COPY --from=build /app/backend/dist ./backend/dist
-COPY --from=build /app/node_modules ./node_modules
 
 EXPOSE 3000
 
